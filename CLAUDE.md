@@ -147,3 +147,5 @@ exists locally in the session and as a bundle; see docs/HANDOFF.md.
 A game's commercial is a small sticker card (`.ad-card`, public/fx.css) on the game's own picture in the Arcade grid. Data: `games.commercial`
 and `games.commercial_poster` (migration 0040, HQ > Arcade games). Rapid Refill AR is first: /video/rapid-refill-commercial-1.mp4 (14 MB).
 A plain `<video controls preload="none">`, no script. A new cut needs a new filename (mp4 is cached for a year).
+2026-11-28: Coffee Time Adventures has its first commercial (/video/coffee-time-adventures-commercial-1.mp4, poster
+/img/coffee-time-adventures-commercial-poster-1.webp, migration 0050): the same `.ad-card` on the 3D game's card in the Arcade.
