@@ -183,3 +183,4 @@
 - 2026-11-13: Xtra Round Games (Aaron co-owns it with Jeff Steele) linked from Aaron's Team bio and a small line under the Video Games grid (block arcade_more, 0037).
 - 2026-11-16: Video tutorials move to the Play Coffee Time YouTube channel (playlist 'Coffee Time Video Tutorials'). Migration 0048 swaps the video ids; first 10 of 46 so far.
 - 2026-11-16: All 46 video tutorials now play from the Play Coffee Time YouTube channel (migration 0049, the remaining 36).
+- 2026-11-28: Coffee Time Adventures commercial on the game's card in the Arcade (migration 0050).
