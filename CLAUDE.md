@@ -149,3 +149,10 @@ and `games.commercial_poster` (migration 0040, HQ > Arcade games). Rapid Refill 
 A plain `<video controls preload="none">`, no script. A new cut needs a new filename (mp4 is cached for a year).
 2026-11-28: Coffee Time Adventures has its first commercial (/video/coffee-time-adventures-commercial-1.mp4, poster
 /img/coffee-time-adventures-commercial-poster-1.webp, migration 0050): the same `.ad-card` on the 3D game's card in the Arcade.
+
+## Play Coffee Time YouTube channel (2026-11-29)
+Channel UCz1m98voCkMYe4AgNDeWSkg now carries its OWN copies of the game commercials, not only collab copies: wide Coffee Time
+Adventures (f5K1pI2i-i4), Donut Dash (6WePmglji2k), Rapid Refill (3aG4-83bTSQ), Star Bugs (nLyZIQTlKvU), with gameplay thumbnails,
+plus Shorts for Coffee Time Adventures (JbXIjo4gKqE) and Star Bugs (sO5EsoG361M). The Donut Dash and Rapid Refill Shorts there are
+collab copies from DV Game Design. All public, not made for kids, AI = Yes, linking playcoffeetime.com/arcade. Never "free" for the
+three $1.99 games. A new Coffee Time game commercial goes here too (wide as a video, tall as a Short).
