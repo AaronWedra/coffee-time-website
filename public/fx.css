@@ -1321,12 +1321,13 @@ main > section:first-child > :first-child:not(.dv-first) { border-top: 0 !import
 .ad-card { position: relative; z-index: 2; display: block; width: 92%; margin: -7% 0 6px 4%; padding: 6px 6px 1px; background: #fff; border: 4px solid var(--purple); border-radius: 14px; box-shadow: 0 6px 0 var(--purple), 0 18px 30px rgba(10, 0, 30, .5); transform: rotate(-1.5deg); text-align: center; }
 .ad-card video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; }
 .ad-card span { display: block; padding: 5px 0 4px; font-family: var(--display); text-transform: uppercase; font-size: 1.05rem; letter-spacing: .03em; color: var(--purple); line-height: 1; }
-/* 2026-12-08: with a vertical commercial too, both commercials sit side by side under the game picture as two tilted
-   cards, the wide one and a phone-shaped one, bottoms lined up, no overlap. */
-.ad-pair { display: flex; align-items: flex-end; justify-content: center; gap: 4%; margin: 18px 0 4px; }
-.ad-pair .ad-card span { font-size: .9rem; }
-.ad-pair .ad-card { margin: 0; width: 58%; flex: none; }
-.ad-pair .ad-card.ad-tall { width: 33%; transform: rotate(2deg); }
-.ad-pair .ad-card.ad-tall video { aspect-ratio: 9 / 16; }
-@media (max-width: 560px) { .ad-pair { gap: 14px; } .ad-pair .ad-card { width: 61%; } .ad-pair .ad-card.ad-tall { width: 33%; } .ad-pair .ad-card span { font-size: .85rem; } }
-.ad-pair .ad-card.ad-tall span { font-size: .8rem; white-space: nowrap; letter-spacing: 0; }
+/* 2026-12-08: the vertical commercials stand side by side under the trailer (the wide one stays on the game picture),
+   tilted opposite ways, so the trailer column and the game card end at about the same height. */
+.ad-reels { display: flex; align-items: flex-start; justify-content: center; gap: clamp(22px, 4vw, 56px); margin: 22px 0 4px; }
+.ad-reels .ad-card { margin: 0; width: clamp(140px, 22%, 190px); flex: none; transform: rotate(-2deg); }
+.ad-reels .ad-card.ad-tall2 { transform: rotate(2deg); margin-top: 14px; }
+.ad-reels .ad-card video { aspect-ratio: 9 / 16; }
+.ad-reels .ad-card span { font-size: .85rem; white-space: nowrap; letter-spacing: 0; }
+@media (max-width: 560px) { .ad-reels { justify-content: center; } .ad-reels .ad-card { width: 42%; } }
+/* With the reels under the trailer the left column runs longer: keep the game card's button right under its words. */
+.trio-wide:has(.ad-reels) + .trio-card .trio-btns { margin-top: 6px !important; }

@@ -389,13 +389,13 @@ export function arcade(s: Settings, blocks: Blocks, games: Game[]): Safe {
         ${of('3d').map((g) => html`<li class="trio-card trio-wide">
           ${video(s.trailer_video, '/img/trailer-poster-roamer.webp', g.title + ' trailer')}
           <h2>${g.title} <span class="nw">trailer</span></h2>
+          ${g.reel ? html`<div class="ad-reels">
+            <div class="ad-card ad-tall"><video controls preload="none" playsinline poster="${g.reel_poster}" width="1080" height="1920" aria-label="${g.title} vertical commercial"><source src="${g.reel}" type="video/mp4"></video><span>Watch the reel</span></div>
+            ${g.reel2 ? html`<div class="ad-card ad-tall ad-tall2"><video controls preload="none" playsinline poster="${g.reel2_poster}" width="1080" height="1920" aria-label="${g.title} second vertical commercial"><source src="${g.reel2}" type="video/mp4"></video><span>New reel</span></div>` : ''}
+          </div>` : ''}
         </li>
         <li class="trio-card">
-          <div class="trio-pic ${g.commercial && !g.reel ? 'has-ad' : ''}"><a class="trio-art" href="${g.url}" ${ext(g.url)} tabindex="-1" aria-hidden="true">${img(s.trailer_poster, '', 'width="1280" height="720"')}</a>${g.commercial && !g.reel ? html`<div class="ad-card"><video controls preload="none" playsinline poster="${g.commercial_poster}" width="1920" height="1080" aria-label="${g.title} commercial"><source src="${g.commercial}" type="video/mp4"></video><span>Watch the commercial</span></div>` : ''}</div>
-          ${g.reel && g.commercial ? html`<div class="ad-pair">
-            <div class="ad-card"><video controls preload="none" playsinline poster="${g.commercial_poster}" width="1920" height="1080" aria-label="${g.title} commercial"><source src="${g.commercial}" type="video/mp4"></video><span>Watch the commercial</span></div>
-            <div class="ad-card ad-tall"><video controls preload="none" playsinline poster="${g.reel_poster}" width="1080" height="1920" aria-label="${g.title} vertical commercial"><source src="${g.reel}" type="video/mp4"></video><span>Watch the reel</span></div>
-          </div>` : ''}
+          <div class="trio-pic ${g.commercial ? 'has-ad' : ''}"><a class="trio-art" href="${g.url}" ${ext(g.url)} tabindex="-1" aria-hidden="true">${img(s.trailer_poster, '', 'width="1280" height="720"')}</a>${g.commercial ? html`<div class="ad-card"><video controls preload="none" playsinline poster="${g.commercial_poster}" width="1920" height="1080" aria-label="${g.title} commercial"><source src="${g.commercial}" type="video/mp4"></video><span>Watch the commercial</span></div>` : ''}</div>
           <h3>${g.title}</h3>
           <p>${g.blurb}</p>
           <p class="trio-btns"><a class="btn btn-go" href="${g.url}" ${ext(g.url)}>${g.button || 'Play now'}</a></p>
