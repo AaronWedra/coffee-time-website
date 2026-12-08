@@ -448,6 +448,8 @@ const LISTS: ListDef[] = [
       { key: 'image', label: 'Screenshot', help: IMAGE_HELP },
       { key: 'commercial', label: 'Commercial video', help: 'Optional. A path such as /video/rapid-refill-commercial-1.mp4. It shows as a small card on the game picture.' },
       { key: 'commercial_poster', label: 'Commercial still picture', help: 'Optional. The picture shown before the video plays.' },
+      { key: 'reel', label: 'Vertical commercial', help: 'Optional. A tall 9:16 commercial, such as /video/coffee-time-adventures-cemetery-short-2.mp4. It sits beside the wide commercial under the game picture.' },
+      { key: 'reel_poster', label: 'Vertical commercial still picture', help: 'Optional. A tall picture shown before it plays.' },
       ORDER, SHOWN,
     ],
   },

@@ -184,3 +184,4 @@
 - 2026-11-16: Video tutorials move to the Play Coffee Time YouTube channel (playlist 'Coffee Time Video Tutorials'). Migration 0048 swaps the video ids; first 10 of 46 so far.
 - 2026-11-16: All 46 video tutorials now play from the Play Coffee Time YouTube channel (migration 0049, the remaining 36).
 - 2026-11-28: Coffee Time Adventures commercial on the game's card in the Arcade (migration 0050).
+- 2026-12-08: games.reel / reel_poster (migration 0051). Coffee Time Adventures' Arcade card shows the wide commercial and the vertical Crumpet Cemetery reel side by side under the game picture.
