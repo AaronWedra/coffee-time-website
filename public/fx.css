@@ -1331,3 +1331,9 @@ main > section:first-child > :first-child:not(.dv-first) { border-top: 0 !import
 @media (max-width: 560px) { .ad-reels { justify-content: center; } .ad-reels .ad-card { width: 42%; } }
 /* With the reels under the trailer the left column runs longer: keep the game card's button right under its words. */
 .trio-wide:has(.ad-reels) + .trio-card .trio-btns { margin-top: 6px !important; }
+
+/* 2026-12-10: a third reel. Three slimmer phone cards under the trailer, the middle one tilted the other way. */
+.ad-reels:has(.ad-tall3) { gap: clamp(14px, 2.6vw, 34px); }
+.ad-reels:has(.ad-tall3) .ad-card { width: clamp(110px, 18%, 160px); }
+.ad-reels .ad-card.ad-tall3 { transform: rotate(-1deg); margin-top: 4px; }
+@media (max-width: 560px) { .ad-reels:has(.ad-tall3) .ad-card { width: 30%; } .ad-reels:has(.ad-tall3) .ad-card span { font-size: .75rem; } }

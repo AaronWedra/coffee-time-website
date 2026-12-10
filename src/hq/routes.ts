@@ -452,6 +452,8 @@ const LISTS: ListDef[] = [
       { key: 'reel_poster', label: 'Vertical commercial still picture', help: 'Optional. A tall picture shown before it plays.' },
       { key: 'reel2', label: 'Second vertical commercial', help: 'Optional. Another tall 9:16 commercial. Both stand side by side under the trailer.' },
       { key: 'reel2_poster', label: 'Second vertical commercial still picture', help: 'Optional. A tall picture shown before it plays.' },
+      { key: 'reel3', label: 'Third vertical commercial', help: 'Optional. A third tall 9:16 commercial, the newest. All three stand side by side under the trailer.' },
+      { key: 'reel3_poster', label: 'Third vertical commercial still picture', help: 'Optional. A tall picture shown before it plays.' },
       ORDER, SHOWN,
     ],
   },

@@ -390,8 +390,9 @@ export function arcade(s: Settings, blocks: Blocks, games: Game[]): Safe {
           ${video(s.trailer_video, '/img/trailer-poster-roamer.webp', g.title + ' trailer')}
           <h2>${g.title} <span class="nw">trailer</span></h2>
           ${g.reel ? html`<div class="ad-reels">
-            <div class="ad-card ad-tall"><video controls preload="none" playsinline poster="${g.reel_poster}" width="1080" height="1920" aria-label="${g.title} vertical commercial"><source src="${g.reel}" type="video/mp4"></video><span>Watch the reel</span></div>
-            ${g.reel2 ? html`<div class="ad-card ad-tall ad-tall2"><video controls preload="none" playsinline poster="${g.reel2_poster}" width="1080" height="1920" aria-label="${g.title} second vertical commercial"><source src="${g.reel2}" type="video/mp4"></video><span>New reel</span></div>` : ''}
+            <div class="ad-card ad-tall"><video controls preload="none" playsinline poster="${g.reel_poster}" width="1080" height="1920" aria-label="${g.title} vertical commercial"><source src="${g.reel}" type="video/mp4"></video><span>${g.reel3 ? 'Reel' : 'Watch the reel'}</span></div>
+            ${g.reel2 ? html`<div class="ad-card ad-tall ad-tall2"><video controls preload="none" playsinline poster="${g.reel2_poster}" width="1080" height="1920" aria-label="${g.title} second vertical commercial"><source src="${g.reel2}" type="video/mp4"></video><span>${g.reel3 ? 'Reel' : 'New reel'}</span></div>` : ''}
+            ${g.reel3 ? html`<div class="ad-card ad-tall ad-tall3"><video controls preload="none" playsinline poster="${g.reel3_poster}" width="1080" height="1920" aria-label="${g.title} newest vertical commercial"><source src="${g.reel3}" type="video/mp4"></video><span>New reel</span></div>` : ''}
           </div>` : ''}
         </li>
         <li class="trio-card">
