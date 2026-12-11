@@ -214,7 +214,7 @@ export async function downloadEverything(env, req, url, K) {
   // The whole database.
   const tables = !DB ? [] : (await DB.prepare("SELECT name, type, sql FROM sqlite_master WHERE type IN ('table','index') AND sql IS NOT NULL ORDER BY type DESC, name").all()).results
   const sql = ['-- Full copy of the ' + K.client + ' database, ' + today + '. Restore with: npx wrangler d1 execute ' + K.database + ' --remote --file=database.sql']
-  for (const t of tables.filter((t) => t.type === 'table' && !SKIP_TABLES.test(t.name))) {
+  for (const t of tables.filter((t) => t.type === 'table' && !SKIP_TABLES.test(t.name) && !(K.skipTables && K.skipTables.test(t.name)))) {
     sql.push(t.sql + ';')
     const rows = []
     const pageSize = /\bBLOB\b/i.test(t.sql) ? 25 : 2000 // free-plan Workers allow ~50 database calls per request
@@ -244,7 +244,7 @@ export async function downloadEverything(env, req, url, K) {
     }
     entries.push({ name: `database/${t.name}.json`, data: te.encode(JSON.stringify(rows, null, 2)) })
   }
-  for (const i of tables.filter((t) => t.type === 'index' && !SKIP_TABLES.test(t.name))) sql.push(i.sql + ';')
+  for (const i of tables.filter((t) => t.type === 'index' && !SKIP_TABLES.test(t.name) && !(K.skipTables && K.skipTables.test(t.name)))) sql.push(i.sql + ';')
   if (DB) entries.push({ name: 'database/database.sql', data: te.encode(sql.join('\n') + '\n') })
 
   // Photos and files kept in R2 storage (some sites), copied as normal files.
