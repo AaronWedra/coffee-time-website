@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/gen-sql.mjs && node scripts/dev-server.mjs",
-    "build": "node scripts/gen-sql.mjs",
+    "build": "node scripts/gen-sql.mjs && node tools/pack-source.mjs",
     "seed": "python3 db/make-seed.py && node scripts/gen-sql.mjs",
     "check": "tsc --noEmit",
     "smoke": "node scripts/smoke.mjs",

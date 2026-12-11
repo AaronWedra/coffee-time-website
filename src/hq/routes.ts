@@ -8,6 +8,10 @@ import { ORDER_STATUSES } from '../lib/db.ts';
 import { mountBoard } from './board.ts';
 import { mountReview } from './review.ts';
 import { CHANGELOG } from '../db/bundled.ts';
+// @ts-ignore plain JS module shared by every Smartz Graphics site
+import { keysParts, downloadEverything } from '../lib/continuity.js';
+// @ts-ignore
+import { KEYS } from '../lib/keys-info.js';
 
 export const hq = new Router();
 mountBoard(hq);
@@ -93,6 +97,25 @@ hq.post('/hq/setup', async (c) => {
   const { cookie } = await startSession(c, r!.id);
   await db.audit(c.env.DB, name, 'setup', 'first admin created');
   return new Response(null, { status: 303, headers: { location: '/hq/dashboard?ok=' + encodeURIComponent('Welcome. HQ is ready.'), 'set-cookie': cookie } });
+});
+
+// ---------- if Aaron can't be reached (admins only: the zip holds the whole database) ----------
+
+hq.get('/hq/keys', async (c) => {
+  const sess = await requireSession(c);
+  if (sess instanceof Response) return sess;
+  if (sess.staff.role !== 'admin') return text('Only an admin can open this page.', 403);
+  let parts = 0;
+  try { const r = await c.env.ASSETS.fetch(new Request(new URL('/_keys/parts.json', c.url.origin))); if (r.ok) parts = ((await r.json()) as { parts?: number }).parts || 0; } catch { /* not packed yet */ }
+  const k = keysParts({ ...KEYS, parts, downloadUrl: '/hq/keys/download' }, '/hq/dashboard');
+  return shell(c, "If Aaron can't be reached", html`${raw(k.body)}<script nonce="${c.nonce}">${raw(k.script)}</script>`, sess);
+});
+
+hq.get('/hq/keys/download', async (c) => {
+  const sess = await requireSession(c);
+  if (sess instanceof Response) return sess;
+  if (sess.staff.role !== 'admin') return text('Only an admin can download everything.', 403);
+  return downloadEverything(c.env, c.req, c.url, KEYS);
 });
 
 // ---------- dashboard ----------

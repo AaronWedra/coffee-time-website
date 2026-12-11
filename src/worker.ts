@@ -50,6 +50,7 @@ export default {
 
     // Static files first (css, images, fonts, pdfs). Anything under public/ is served by Workers Static Assets.
     if (/\.[a-z0-9]{2,5}$/i.test(url.pathname) && !url.pathname.endsWith('.xml') && !url.pathname.endsWith('.txt')) {
+      if (url.pathname.startsWith('/_keys/')) return new Response('Not found', { status: 404 }); // If-Aaron zips: HQ admins only
       const res = await env.ASSETS.fetch(request);
       if (res.status !== 404) {
         const h = new Headers(res.headers);

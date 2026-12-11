@@ -100,7 +100,7 @@ ${meta.jsonld ? raw(`<script type="application/ld+json" nonce="${opts.nonce}">${
     <a class="foot-logo" href="/" aria-label="Coffee Time, home"><img src="/img/logo-white.webp" alt="" width="1200" height="195" loading="lazy"></a>
     <nav class="foot-index" aria-label="Site index">
       <div><h2>Play</h2><ul><li><a href="/arcade">Video games</a></li><li><a href="/arcade#ar">AR games</a></li><li><a href="/music">Music</a></li></ul></div>
-      <div><h2>Coffee Time</h2><ul><li><a href="/team">Team</a></li><li><a href="/news">News</a></li><li><a href="/#newsletter">Newsletter</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
+      <div><h2>Coffee Time</h2><ul><li><a href="/team">Team</a></li><li><a href="/news">News</a></li><li><a href="/#newsletter">Newsletter</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/hq/keys" rel="nofollow">&#128274; If Aaron can't be reached</a></li></ul></div>
       <div><h2>Board game</h2><ul><li><a href="/board-game">The board game</a></li><li><a href="/board-game#rules">Learn to play</a></li><li><a href="/video-tutorials">Tutorials</a></li><li><a href="/faq">FAQ</a></li><li><a href="/board-game#reviews">Reviews</a></li><li><a href="/story">Story</a></li></ul></div>
       <div><h2>Say hello</h2><ul><li><a href="mailto:${s.email}">${s.email}</a></li>${SOCIAL.filter(([k]) => s[k]).map(([k, label]) => html`<li><a href="${s[k]}" target="_blank" rel="noopener">${label}</a></li>`)}</ul></div>
     </nav>

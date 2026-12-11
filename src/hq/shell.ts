@@ -30,6 +30,7 @@ const NAV: { heading?: string; items: NavItem[] }[] = [
     { to: '/hq/whats-new', label: "What's new", icon: '✨' },
     { to: '/hq/outbox', label: 'Sent email', icon: '➤' },
     { to: '/hq/settings', label: 'Settings', icon: '⚙' },
+    { to: '/hq/keys', label: "If Aaron can't be reached", icon: '🔒' },
   ] },
 ];
 
