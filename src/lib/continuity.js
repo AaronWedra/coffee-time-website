@@ -69,7 +69,7 @@ Your HQ is at ${K.hqUrl || K.site + (K.hqPath || '/portal')}. Sign-in name: ${K.
 
 ## 3. Download everything
 
-On this page in your HQ, press "Download everything". You get one zip file with your whole website${K.parts ? ` and all your content and requests. Your photo library is big, so it comes in ${K.parts} more zip files, right under that button: download each one too` : ', all your content and requests, and every photo and file'}. Save it in your Google Drive. Doing this once a year, or after a big change, is plenty.
+On this page in your HQ, press "Download everything". You get one zip file with your whole website${K.parts ? ` and all your content and requests. Your photo library is big, so it comes in ${K.parts} more zip files, right under that button: download each one too` : ', all your content and requests, and every photo and file'}. You do not need to keep a copy or remember to do this. Your website is already backed up for you, and the file is made fresh every time the button is pressed, so it is always up to date. It is here for the day you, or the next person who runs your website, need it.
 
 ## 4. What Aaron built for you, and where it lives
 
@@ -137,7 +137,7 @@ export function keysParts(K, back = '/portal') {
 ${domainHtml(K, d, soon)}
 
 <h2>2. Download everything</h2>
-<p>One zip file with your whole website${K.parts ? ' and all your content and requests' : ', all your content and requests, and every photo and file'}. Save it in your Google Drive. Once a year is plenty, or after a big change.</p>
+<p>One zip file with your whole website${K.parts ? ' and all your content and requests' : ', all your content and requests, and every photo and file'}. You do not need to keep a copy: your website is already backed up for you. The file is made fresh every time you press the button, so it is always up to date, ready for the day you or your next web person need it.</p>
 <p><a class="keys-btn" href="${K.downloadUrl || '/api/hq/keys/download'}">Download everything</a></p>${K.parts ? `
 <p>Your photo library is big, so the photos come in ${K.parts} more ${K.parts === 1 ? 'file' : 'files'}. Download ${K.parts === 1 ? 'it' : 'each one'} and keep ${K.parts === 1 ? 'it' : 'them'} with the zip above.</p>
 <p class="keys-parts">${Array.from({ length: K.parts }, (_, i) => `<a class="keys-btn sm" href="${K.downloadUrl || '/api/hq/keys/download'}?part=${i + 1}">Photos, part ${i + 1} of ${K.parts}</a>`).join(' ')}</p>` : ''}
