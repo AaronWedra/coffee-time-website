@@ -58,6 +58,22 @@ export default {
         else if (/\.(css|js)$/i.test(url.pathname)) h.set('cache-control', 'public, max-age=86400');
         else if (/\.pdf$/i.test(url.pathname)) h.set('cache-control', 'public, max-age=3600');
         h.set('x-content-type-options', 'nosniff');
+        // Byte ranges for video and audio (2026-12-15): Static Assets ignores Range and sends the whole file, so the
+        // play head could not be dragged back to the start or ahead. Slice it here.
+        if (/\.(mp4|webm|mp3|m4a)$/i.test(url.pathname) && res.status === 200) {
+          h.set('accept-ranges', 'bytes');
+          const m = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get('range') || '');
+          if (m) {
+            const buf = await res.arrayBuffer(); const size = buf.byteLength;
+            let start: number, end: number;
+            if (m[1] === '') { start = Math.max(0, size - Number(m[2] || 0)); end = size - 1; }
+            else { start = Number(m[1]); end = m[2] === '' ? size - 1 : Math.min(size - 1, Number(m[2])); }
+            if (start > end || start >= size) return new Response(null, { status: 416, headers: { 'content-range': `bytes */${size}` } });
+            h.set('content-range', `bytes ${start}-${end}/${size}`);
+            h.set('content-length', String(end - start + 1));
+            return new Response(buf.slice(start, end + 1), { status: 206, headers: h });
+          }
+        }
         return new Response(res.body, { status: res.status, headers: h });
       }
     }
