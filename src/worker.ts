@@ -12,6 +12,9 @@ const SECURITY_HEADERS: Record<string, string> = {
   'x-frame-options': 'DENY',
   'referrer-policy': 'strict-origin-when-cross-origin',
   'permissions-policy': 'camera=(), microphone=(), geolocation=()',
+  // Found by the ten-check security review (2026-12-15): tells browsers to always use the secure connection. Six months,
+  // no subdomains, same as smartzgraphics.com.
+  'strict-transport-security': 'max-age=15552000',
 };
 
 // Fonts, images and the trailer are self-hosted. Third parties: the SoundCloud players (music) and

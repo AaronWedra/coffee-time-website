@@ -188,3 +188,4 @@
 - 2026-12-08: games.reel2 (migration 0052). The two Crumpet Cemetery reels stand side by side under the trailer; the wide commercial is back on the game picture.
 - 2026-12-10: Arcade: the third Crumpet Cemetery reel stands beside the other two under the trailer (migration 0053).
 - 2026-12-15: videos answer byte-range requests, so the play head can be dragged anywhere.
+- 2026-12-15: Strict-Transport-Security header on every page (ten-check security review; the only header the live site was missing).
