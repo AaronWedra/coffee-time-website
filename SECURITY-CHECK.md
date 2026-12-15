@@ -3,6 +3,10 @@
 The Smartz Graphics ten-check review (smartzgraphics.com/secure). Run it again after a new form, a new sign-in,
 a new add-on or a big rebuild, and about once a year regardless.
 
+## 2026-12-15 report card
+
+Grade when we started: C. Grade now: B. Needs the owner: The code folder on GitHub (AaronWedra/coffee-time-website) is public. Nothing secret is in it, but making it private is a one-click owner step.
+
 ## 2026-12-15
 
 How it was checked: the code read end to end where it matters (sign-in, HQ routes, forms, queries, headers), the
